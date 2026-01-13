@@ -4,7 +4,7 @@
 
 This repository contains comprehensive documentation for the Open Mainframe Project's COBOL Programming Course codebase. The documentation maps program flows, data access patterns, dependencies, and business rules without modifying any code.
 
-**Documentation Status**: ✅ Complete  
+**Documentation Status**: ✅ Complete and Enhanced  
 **Last Updated**: 2026-01-13  
 **Code Changes**: None (documentation only)
 
@@ -33,6 +33,65 @@ This repository contains comprehensive documentation for the Open Mainframe Proj
   - Glossary and references
 
 **Target Audience**: Developers, maintainers, architects, and anyone needing deep understanding of the codebase
+
+---
+
+### 🧪 Test Cases and Behavior Examples
+
+**[TEST-CASES.md](./TEST-CASES.md)**
+- **Purpose**: Comprehensive test cases and behavioral examples for all COBOL programs
+- **Contents**:
+  - Test cases for all 28 COBOL programs across 4 courses
+  - Input/output specifications for each test scenario
+  - Edge case testing scenarios
+  - Known bugs and their test cases (CBL0002, CBL0106, EMPPAY)
+  - Cross-program integration test scenarios
+  - Test environment requirements
+  - DB2 test data preparation guidelines
+  - Validation checklists
+  - Expected behavior documentation
+  - Negative testing scenarios
+
+**Target Audience**: QA engineers, testers, developers, and reviewers needing to validate system behavior
+
+---
+
+### 🔍 Behavioral Analysis
+
+**[BEHAVIORAL-ANALYSIS.md](./BEHAVIORAL-ANALYSIS.md)**
+- **Purpose**: Identifies where similar logic behaves differently across the codebase
+- **Contents**:
+  - Critical behavioral differences (array indexing bugs, logic flaws)
+  - Pattern variations (cursor strategies, file I/O approaches)
+  - Error handling consistency analysis
+  - Data processing differences
+  - Comparison of CBL0106 vs CBL0106C (bug vs fix)
+  - EMPPAY overtime calculation logic flaw analysis
+  - DB2 cursor pattern comparisons (CBLDB21/22/23)
+  - File I/O pattern consistency review
+  - Summary matrix of all differences
+  - Recommendations for reviewers
+
+**Target Audience**: Code reviewers, maintainers, and developers seeking to understand inconsistencies
+
+---
+
+### 📐 Edge Cases and Boundaries
+
+**[EDGE-CASES-AND-BOUNDARIES.md](./EDGE-CASES-AND-BOUNDARIES.md)**
+- **Purpose**: Documents critical boundaries, edge cases, and data flow constraints
+- **Contents**:
+  - Data type boundaries (COMP-3 limits, alphanumeric field limits)
+  - Array and table limits (OVERLIMIT array analysis)
+  - Arithmetic boundaries (overflow conditions, division by zero)
+  - File processing boundaries (record lengths, file system limits)
+  - Database query boundaries (SQLCODE values, result set sizes)
+  - Logic boundary conditions (conditional thresholds)
+  - Resource and system limits (JCL region size, DB2 connections)
+  - Testing boundary conditions matrix
+  - Detailed boundary test cases
+
+**Target Audience**: Testers, QA engineers, and developers concerned with system limits and edge cases
 
 ---
 
@@ -174,6 +233,8 @@ bear-singer-rear-window/
 2. Reference **COBOL-CODEBASE-ANALYSIS.md** for business rules and data structures
 3. Check error handling patterns and best practices
 4. Review debugging lessons from CBL0106/CBL0106C comparison
+5. **NEW**: Review **BEHAVIORAL-ANALYSIS.md** to understand how similar logic differs across programs
+6. **NEW**: Check **EDGE-CASES-AND-BOUNDARIES.md** for data type limits and overflow conditions
 
 ### For Architects
 1. Review system context in **diagrams/ARCHITECTURE.md**
@@ -186,6 +247,15 @@ bear-singer-rear-window/
 2. Check business rules against documented standards
 3. Verify error handling follows documented patterns
 4. Ensure new code aligns with existing architecture
+5. **NEW**: Reference **BEHAVIORAL-ANALYSIS.md** to identify inconsistencies in similar operations
+6. **NEW**: Use **TEST-CASES.md** to validate expected behavior against actual implementation
+
+### For QA and Testers
+1. **NEW**: Start with **TEST-CASES.md** for comprehensive test scenarios for all programs
+2. **NEW**: Use **EDGE-CASES-AND-BOUNDARIES.md** to identify critical boundary conditions
+3. Reference **BEHAVIORAL-ANALYSIS.md** to understand known bugs and behavioral differences
+4. Review test environment requirements and data preparation guidelines
+5. Validate expected outcomes against documented test cases
 
 ---
 
@@ -304,12 +374,18 @@ This documentation is provided under the same license as the source code:
 
 ## Document Metadata
 
-**Version**: 1.0  
+**Version**: 2.0  
 **Created**: 2026-01-13  
 **Last Modified**: 2026-01-13  
-**Documentation Coverage**: 100% of COBOL programs (7 total)  
+**Documentation Coverage**: 100% of COBOL programs (28 total)  
 **Approach**: Non-invasive analysis, no code modifications  
-**Status**: Complete ✅
+**Status**: Complete and Enhanced ✅
+
+**Enhancement Notes**:
+- Added comprehensive test cases documentation (TEST-CASES.md)
+- Added behavioral differences analysis (BEHAVIORAL-ANALYSIS.md)
+- Added edge cases and boundaries documentation (EDGE-CASES-AND-BOUNDARIES.md)
+- Updated documentation index with new resources
 
 ---
 
@@ -318,6 +394,9 @@ This documentation is provided under the same license as the source code:
 - [📘 Full Analysis](./COBOL-CODEBASE-ANALYSIS.md) - Start here for comprehensive understanding
 - [📊 Architecture Diagrams](./diagrams/ARCHITECTURE.md) - Visual learners start here
 - [🔍 Quick Reference](./QUICK-REFERENCE.md) - Quick lookup and common patterns
+- [🧪 Test Cases](./TEST-CASES.md) - **NEW**: Comprehensive test scenarios and behavior examples
+- [🔍 Behavioral Analysis](./BEHAVIORAL-ANALYSIS.md) - **NEW**: Similar logic that behaves differently
+- [📐 Edge Cases & Boundaries](./EDGE-CASES-AND-BOUNDARIES.md) - **NEW**: Critical boundaries and data flow constraints
 - [📖 Original README](./README.md) - Project overview and setup instructions
 
 ---
